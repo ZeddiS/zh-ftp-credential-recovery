@@ -399,22 +399,29 @@ class FTPEntry:
 #  HEADER  (ZH Recovery logo)
 # ══════════════════════════════════════════════════════════════════════
 
-#  Left column  : ZH in block chars (~19 visible chars wide)
-#  Right column : RECOVERY label + subtitle
-_ZH = [
-    ("   ███████╗██╗  ██╗", ""),
-    ("      ███╔╝██║  ██║", "   R E C O V E R Y"),
-    ("     ███╔╝ ███████║", "   ─────────────────────────────"),
-    ("    ███╔╝  ██╔══██║", "   FTP Credential Recovery"),
-    ("   ███████╗██║  ██║", "   v1.0.1"),
-    ("   ╚══════╝╚═╝  ╚═╝", ""),
-]
+#  Left column  : ZH block chars  |  Right column : ZeddiHub brand + RECOVERY
+def _build_logo():
+    c = Fore.CYAN + Style.BRIGHT
+    r = Style.RESET_ALL
+    hub   = Back.YELLOW + Fore.BLACK + Style.BRIGHT + " Hub " + Style.RESET_ALL
+    zeddi = Style.BRIGHT + Fore.WHITE + "Zeddi" + Style.RESET_ALL
+    if not HAS_COLOR:
+        hub, zeddi, c, r = "[ Hub ]", "Zeddi", "", ""
+    return [
+        ("   ███████╗██╗  ██╗", ""),
+        ("      ███╔╝██║  ██║", f"   {zeddi}  {hub}  {c}R E C O V E R Y{r}"),
+        ("     ███╔╝ ███████║", f"{c}   ─────────────────────────────{r}"),
+        ("    ███╔╝  ██╔══██║", f"{c}   FTP Credential Recovery{r}"),
+        ("   ███████╗██║  ██║", f"{c}   v1.0.1{r}"),
+        ("   ╚══════╝╚═╝  ╚═╝", ""),
+    ]
+_ZH = _build_logo()
 
 def _print_header() -> None:
     box_top()
     box_row()
     for zh, right in _ZH:
-        row = clr(zh, Fore.YELLOW, Style.BRIGHT) + clr(right, Fore.CYAN, Style.BRIGHT)
+        row = clr(zh, Fore.YELLOW, Style.BRIGHT) + right
         box_row(row)
     box_row()
     box_sep()
