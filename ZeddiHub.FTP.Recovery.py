@@ -399,17 +399,17 @@ class FTPEntry:
 #  HEADER  (ZH Recovery logo)
 # ══════════════════════════════════════════════════════════════════════
 
-#  Left column  : ZH block chars  |  Right column : ZeddiHub brand + RECOVERY
+#  Left column  : ZH block chars  |  Right column : ZeddiHub + RECOVERY
 def _build_logo():
-    c = Fore.CYAN + Style.BRIGHT
-    r = Style.RESET_ALL
-    hub   = Back.YELLOW + Fore.BLACK + Style.BRIGHT + " Hub " + Style.RESET_ALL
-    zeddi = Style.BRIGHT + Fore.WHITE + "Zeddi" + Style.RESET_ALL
+    c  = Fore.CYAN  + Style.BRIGHT
+    w  = Fore.WHITE + Style.BRIGHT
+    r  = Style.RESET_ALL
     if not HAS_COLOR:
-        hub, zeddi, c, r = "[ Hub ]", "Zeddi", "", ""
+        c = w = r = ""
+    brand = f"{w}ZeddiHub{r}"
     return [
         ("   ███████╗██╗  ██╗", ""),
-        ("      ███╔╝██║  ██║", f"   {zeddi}  {hub}  {c}R E C O V E R Y{r}"),
+        ("      ███╔╝██║  ██║", f"   {brand}  {c}R E C O V E R Y{r}"),
         ("     ███╔╝ ███████║", f"{c}   ─────────────────────────────{r}"),
         ("    ███╔╝  ██╔══██║", f"{c}   FTP Credential Recovery{r}"),
         ("   ███████╗██║  ██║", f"{c}   v1.0.1{r}"),
