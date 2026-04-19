@@ -1,0 +1,13 @@
+# Build artifacts
+*.exe
+*.spec
+_build.py
+_build_tmp/
+_build_out.txt
+_build_err.txt
+
+# Runtime config
+zh_config.ini
+
+# IDE / tooling
+.claude/

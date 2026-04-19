@@ -1,12 +1,24 @@
 # ZeddiHub — FTP Credential Recovery
 
-> A Windows command-line tool for recovering locally stored FTP credentials from popular FTP clients.
+> A Windows tool for recovering locally stored FTP credentials from popular FTP clients.  
+> Available as a **standalone .exe** (no dependencies) and as a **Python script**.
+
+---
+
+## Download
+
+Get the [latest release](https://github.com/ZeddiS/zeddihub_ftp_recovery/releases/latest):
+
+| Version | File(s) | Requirement |
+|---|---|---|
+| **Standalone** | `ZeddiHub.FTP.Recovery.exe` | Nothing — just run it |
+| **Python** | `ZeddiHub.FTP.Recovery.py` + `Launch ZeddiHub FTP Recovery.bat` | Python 3.10+ |
 
 ---
 
 ## Overview
 
-**ZeddiHub FTP Credential Recovery** extracts and decrypts FTP login credentials stored by common Windows FTP clients. It is designed for legitimate credential recovery on your own machine — for example when you need to retrieve a forgotten password that your FTP client saved locally.
+**ZeddiHub FTP Credential Recovery** extracts and decrypts FTP login credentials stored by common Windows FTP clients. Designed for legitimate credential recovery on your own machine.
 
 Part of the [ZeddiHub](https://zeddihub.eu) toolkit alongside [ZeddiHub Tools Desktop](https://github.com/ZeddiS/zeddihub-tools-desktop).
 
@@ -26,6 +38,7 @@ Part of the [ZeddiHub](https://zeddihub.eu) toolkit alongside [ZeddiHub Tools De
 
 ## Features
 
+- Two identical versions — standalone .exe and Python script
 - Bilingual interface — English / Czech, selected on first launch
 - WASD and arrow key navigation + Enter / Esc
 - Automatic detection and extraction from all supported clients
@@ -33,26 +46,31 @@ Part of the [ZeddiHub](https://zeddihub.eu) toolkit alongside [ZeddiHub Tools De
 - Single entry detail view
 - Selective export to `.txt` with security warning
 - Manual WinSCP decryption mode (paste directly from registry)
-- No installation required
 
 ---
 
 ## Requirements
 
-- Windows 10 or Windows 11 (64-bit)
-- Python 3.10 or newer — [python.org](https://python.org)
-- `colorama` — installed automatically by the launcher
+| Version | Requirement |
+|---|---|
+| **Standalone .exe** | Windows 10 / 11 (64-bit) — nothing else needed |
+| **Python script** | Windows 10 / 11 + Python 3.10+ — [python.org](https://python.org) |
 
 ---
 
 ## Quick Start
 
-Download `ZeddiHub.FTP.Recovery.py` and `Launch ZeddiHub FTP Recovery.bat` from the [latest release](https://github.com/ZeddiS/zeddihub_ftp_recovery/releases/latest) and place them in the same folder.
+**Standalone (recommended)**
+```
+ZeddiHub.FTP.Recovery.exe
+```
+Double-click and run — no installation needed.
 
-**Double-click `Launch ZeddiHub FTP Recovery.bat`** — the launcher handles everything.
-
-Or run directly:
-
+**Python version**
+```
+Launch ZeddiHub FTP Recovery.bat
+```
+Or directly:
 ```
 pip install colorama
 python ZeddiHub.FTP.Recovery.py
@@ -64,7 +82,7 @@ python ZeddiHub.FTP.Recovery.py
 
 ### First launch
 
-Select your language — the preference is saved to `zh_config.ini`.
+Select your language — saved to `zh_config.ini` next to the executable.
 
 ### Navigation
 
@@ -73,9 +91,9 @@ Select your language — the preference is saved to `zh_config.ini`.
 | `W` / `↑` | Move up |
 | `S` / `↓` | Move down |
 | `Enter` | Select |
-| `Esc` | Exit / Back |
+| `Esc` | Exit |
 
-### Menu options
+### Menu
 
 ```
   [1]  Extract credentials from all FTP clients
@@ -90,21 +108,19 @@ Select your language — the preference is saved to `zh_config.ini`.
 
 ### Export
 
-After confirming the security warning, select entries to export:
+Select entries to export after confirming the security warning:
 
 ```
-  all       export all entries
+  all       all entries
   1,3,5     specific entries
   2-6       a range
 ```
 
 ### Manual WinSCP decryption
 
-Paste an encrypted password string directly from the Windows Registry:
-
+Registry path:
 ```
-HKEY_CURRENT_USER\Software\Martin Prikryl\WinSCP 2\Sessions\<name>
-                                                              Password
+HKEY_CURRENT_USER\Software\Martin Prikryl\WinSCP 2\Sessions\<name>  →  Password
 ```
 
 ---
@@ -113,8 +129,9 @@ HKEY_CURRENT_USER\Software\Martin Prikryl\WinSCP 2\Sessions\<name>
 
 | File | Description |
 |---|---|
-| `ZeddiHub.FTP.Recovery.py` | Main script |
-| `Launch ZeddiHub FTP Recovery.bat` | Windows launcher |
+| `ZeddiHub.FTP.Recovery.exe` | Standalone — no Python required |
+| `ZeddiHub.FTP.Recovery.py` | Python script source |
+| `Launch ZeddiHub FTP Recovery.bat` | Launcher for Python version |
 | `zh_config.ini` | Language preference (auto-generated) |
 
 ---
@@ -138,15 +155,19 @@ The author accepts no liability for misuse.
 
 # ZeddiHub — FTP Credential Recovery (Čeština)
 
-> Nástroj příkazové řádky pro obnovu lokálně uložených FTP přihlašovacích údajů z populárních FTP klientů na Windows.
+> Nástroj pro obnovu lokálně uložených FTP přihlašovacích údajů z populárních FTP klientů.  
+> K dispozici jako **standalone .exe** (bez závislostí) nebo **Python skript**.
 
 ---
 
-## Přehled
+## Stažení
 
-**ZeddiHub FTP Credential Recovery** extrahuje a dešifruje FTP přihlašovací údaje uložené běžnými FTP klienty na Windows. Určeno výhradně pro legitimní obnovu vlastních přihlašovacích údajů.
+Nejnovější release: [github.com/ZeddiS/zeddihub_ftp_recovery/releases](https://github.com/ZeddiS/zeddihub_ftp_recovery/releases/latest)
 
-Součást ekosystému [ZeddiHub](https://zeddihub.eu) spolu s [ZeddiHub Tools Desktop](https://github.com/ZeddiS/zeddihub-tools-desktop).
+| Verze | Soubor(y) | Požadavek |
+|---|---|---|
+| **Standalone** | `ZeddiHub.FTP.Recovery.exe` | Nic — stačí spustit |
+| **Python** | `ZeddiHub.FTP.Recovery.py` + `Launch ZeddiHub FTP Recovery.bat` | Python 3.10+ |
 
 ---
 
@@ -169,21 +190,23 @@ Součást ekosystému [ZeddiHub](https://zeddihub.eu) spolu s [ZeddiHub Tools De
 | `W` / `↑` | Nahoru |
 | `S` / `↓` | Dolů |
 | `Enter` | Vybrat |
-| `Esc` | Zpět / Konec |
+| `Esc` | Konec |
 
 ---
 
 ## Spuštění
 
-Stáhni `ZeddiHub.FTP.Recovery.py` a `Launch ZeddiHub FTP Recovery.bat` z [nejnovějšího release](https://github.com/ZeddiS/zeddihub_ftp_recovery/releases/latest) do stejné složky.
+**Standalone (doporučeno)**  
+Stáhni `ZeddiHub.FTP.Recovery.exe` a spusť — nic dalšího není potřeba.
 
-**Dvojklik na `Launch ZeddiHub FTP Recovery.bat`** — spouštěč vše zařídí automaticky.
+**Python verze**  
+Dvojklik na `Launch ZeddiHub FTP Recovery.bat`.
 
 ---
 
 ## Bezpečnostní upozornění
 
-Nástroj používej **výhradně na svém vlastním zařízení** a pouze pro obnovu **vlastních přihlašovacích údajů**.  
+Nástroj používej **výhradně na svém vlastním zařízení**.  
 Exportované `.txt` soubory obsahují hesla v čitelné podobě — po použití je smaž.  
 Autor neodpovídá za jakékoli zneužití.
 

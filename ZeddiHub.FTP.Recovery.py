@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 ZeddiHub — FTP Credential Recovery
-ZeddiHub.FTP.Recovery.py  v1.0.0
+ZeddiHub.FTP.Recovery.py  v1.0.1
 
 Extracts and decrypts FTP credentials stored by:
   WinSCP       (Windows Registry, XOR obfuscation)
@@ -406,7 +406,7 @@ _ZH = [
     ("      ███╔╝██║  ██║", "   R E C O V E R Y"),
     ("     ███╔╝ ███████║", "   ─────────────────────────────"),
     ("    ███╔╝  ██╔══██║", "   FTP Credential Recovery"),
-    ("   ███████╗██║  ██║", "   v1.0.0"),
+    ("   ███████╗██║  ██║", "   v1.0.1"),
     ("   ╚══════╝╚═╝  ╚═╝", ""),
 ]
 
@@ -420,7 +420,7 @@ def _print_header() -> None:
     box_sep()
     box_row(
         clr("FTP Credential Recovery", Fore.WHITE, Style.BRIGHT) +
-        clr("  ·  v1.0.0  ·  WinSCP · FileZilla · Total Commander", Fore.CYAN)
+        clr("  ·  v1.0.1  ·  WinSCP · FileZilla · Total Commander", Fore.CYAN)
     )
     box_bot()
     print()
@@ -811,7 +811,7 @@ def show_credits() -> None:
     box_top(t("cred_title"))
     box_row()
     box_row(clr("  ZeddiHub — FTP Credential Recovery", Fore.WHITE, Style.BRIGHT))
-    box_row(clr("  v1.0.0", Fore.CYAN))
+    box_row(clr("  v1.0.1", Fore.CYAN))
     box_row()
     box_sep()
     box_row()
